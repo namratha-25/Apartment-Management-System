@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raise Maintenance</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+
+<body>
+
+<header>
+<h2>Raise Maintenance Request</h2>
+<button id="logoutBtn">Logout</button>
+</header>
+
+<div class="center-wrapper">
+<div class="dashboard">
+
+<form id="maintenanceForm" class="two-col">
+<select id="issue" required>
+<option value="">Select Issue</option>
+<option>Plumbing</option>
+<option>Electrical</option>
+<option>Water Leakage</option>
+<option>Cleaning</option>
+<option>Lift Issue</option>
+</select>
+
+<input type="text" id="flat" placeholder="Flat Number" required>
+
+<textarea id="desc" placeholder="Description" style="grid-column:1/-1;" required></textarea>
+
+<button class="save">Submit Request</button>
+</form>
+
+<div class="back">
+<a href="resident-dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script>
+document.getElementById("maintenanceForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let requests = JSON.parse(localStorage.getItem("requests")) || [];
+
+requests.push({
+flat: flat.value,
+issue: issue.value,
+desc: desc.value,
+date: new Date().toLocaleDateString(),
+status: "Pending"
+});
+
+localStorage.setItem("requests", JSON.stringify(requests));
+alert("Request submitted!");
+location.reload();
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<header>
+    <h2 id="welcomeText"></h2>
+        <a onclick="logout()" id="logoutBtn">Logout</a>
+</header>
+
+<div class="center-wrapper">
+    <div class="dashboard">
+
+        <div class="role" id="roleText"></div>
+
+        <div class="cards">
+            <div class="card" onclick="location.href='manage-apartments.html'">
+                <div class="icon">🏢</div>
+                <div>
+                    <h3>Manage Apartments</h3>
+                    <p>Add / Edit apartment details</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="location.href='manage-residents.html'">
+                <div class="icon">👨‍👩‍👧</div>
+                <div>
+                    <h3>Manage Residents</h3>
+                    <p>Add or remove residents</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="location.href='maintenance-requests.html'">
+                <div class="icon">🛠</div>
+                <div>
+                    <h3>Maintenance Requests</h3>
+                    <p>View & resolve complaints</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="location.href='payments.html'">
+                <div class="icon">💰</div>
+                <div>
+                    <h3>Payments</h3>
+                    <p>Track maintenance payments</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="location.href='admin-notices.html'">
+                <div class="icon">📢</div>
+                <div>
+                    <h3>Notices</h3>
+                    <p>Create & manage announcements</p>
+                </div>
+            </div>
+
+            <div class="card" onclick="location.href='admin-reports.html'">
+                <div class="icon">📊</div>
+                <div>
+                    <h3>Reports / Summary</h3>
+                    <p>View system overview & stats</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+        window.location.href = "index.html";
+    }
+
+    welcomeText.innerText = `Welcome, ${user.role}`;
+    roleText.innerText = `Role: ${user.role}`;
+    profileName.innerText = user.role;
+
+    function logout() {
+        localStorage.removeItem("user");
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

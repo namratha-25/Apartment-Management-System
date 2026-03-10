@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Reports</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+
+<body>
+
+<header>
+<h2>Monthly Financial Report</h2>
+<button id="logoutBtn">Logout</button>
+</header>
+
+<div class="center-wrapper">
+<div class="dashboard">
+
+<div class="two-col">
+<select id="month">
+<option value="">Select Month</option>
+<option>January</option><option>February</option>
+<option>March</option><option>April</option>
+<option>May</option><option>June</option>
+<option>July</option><option>August</option>
+<option>September</option><option>October</option>
+<option>November</option><option>December</option>
+</select>
+
+<select id="year">
+<option value="">Select Year</option>
+<option>2024</option>
+<option>2025</option>
+<option>2026</option>
+</select>
+
+<button class="save" onclick="loadReport()">Load Report</button>
+</div>
+
+<hr style="margin:20px 0;">
+
+<div id="reportBox"></div>
+
+<div class="back">
+<a href="dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script>
+function loadReport(){
+
+let monthVal = document.getElementById("month").value;
+let yearVal = document.getElementById("year").value;
+
+if(!monthVal || !yearVal){
+alert("Please select month and year");
+return;
+}
+
+let residents = JSON.parse(localStorage.getItem("residents")) || [];
+let payments = JSON.parse(localStorage.getItem("payments")) || [];
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+let monthlyPayments = payments.filter(p =>
+p.month === monthVal && p.year === yearVal
+);
+
+let monthlyExpenses = expenses.filter(e =>
+e.month === monthVal && e.year === yearVal
+);
+
+let expectedIncome = residents.length * 1000;
+let receivedIncome = monthlyPayments.reduce((sum,p)=>sum+Number(p.amount),0);
+let totalExpenses = monthlyExpenses.reduce((sum,e)=>sum+Number(e.amount),0);
+
+let balance = expectedIncome - receivedIncome;
+let savings = receivedIncome - totalExpenses;
+
+let paidFlats = monthlyPayments.map(p => Number(p.flat));
+let unpaidResidents = residents.filter(r => !paidFlats.includes(Number(r.flat)));
+
+document.getElementById("reportBox").innerHTML = `
+<h3>Report for ${monthVal} ${yearVal}</h3>
+
+<p><strong>Expected Income:</strong> ₹${expectedIncome}</p>
+<p><strong>Received Income:</strong> ₹${receivedIncome}</p>
+<p><strong>Balance Amount:</strong> ₹${balance}</p>
+<p><strong>Total Expenses:</strong> ₹${totalExpenses}</p>
+<p><strong>Savings:</strong> ₹${savings}</p>
+
+<hr>
+
+<h4>Unpaid Residents:</h4>
+${unpaidResidents.length === 0 
+? "<p>All residents have paid</p>" 
+: unpaidResidents.map(r => `<p>Flat ${r.flat} - ${r.name}</p>`).join("")
+}
+`;
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

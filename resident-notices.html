@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notices</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+
+<body>
+
+<header>
+<h2>Notices</h2>
+<button id="logoutBtn">Logout</button>
+</header>
+
+<div class="center-wrapper">
+<div class="dashboard">
+
+<div id="noticeBox"></div>
+
+<div class="back">
+<a href="resident-dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script>
+let notices = JSON.parse(localStorage.getItem("notices")) || [];
+let box = document.getElementById("noticeBox");
+
+if(notices.length===0){
+box.innerHTML="<p>No notices available</p>";
+}else{
+notices.forEach(n=>{
+box.innerHTML+=`
+<div class="detail-box">
+<strong>${n.title}</strong><br>
+${n.message}<br>
+<small>${n.date}</small>
+</div>`;
+});
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

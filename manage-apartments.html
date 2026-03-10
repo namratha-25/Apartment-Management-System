@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Apartments</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+
+<body>
+
+<header>
+<h2>Manage Apartment</h2>
+<button id="logoutBtn">Logout</button>
+</header>
+
+<div class="center-wrapper">
+<div class="dashboard">
+
+<div class="role">Apartment Configuration</div>
+
+<form class="two-col" id="aptForm">
+<input type="text" id="aptName" placeholder="Apartment Name" required>
+<input type="text" id="block" placeholder="Block" required>
+<input type="number" id="floors" placeholder="Number of Floors" required>
+<input type="number" id="flats" placeholder="Total Flats" required>
+<button class="save">Save Details</button>
+</form>
+
+<hr style="margin:25px 0;">
+
+<h3>Saved Apartment Details</h3>
+
+<table border="1" width="100%" style="background:rgba(215, 210, 210, 0.873); border-collapse:collapse;">
+<thead>
+<tr>
+<th>Apartment Name</th>
+<th>Block</th>
+<th>Floors</th>
+<th>Total Flats</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="aptTable">
+</tbody>
+</table>
+
+<div class="back">
+<a href="dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script>
+const form = document.getElementById("aptForm");
+const table = document.getElementById("aptTable");
+
+// Load saved apartments
+let apartments = JSON.parse(localStorage.getItem("apartments")) || [];
+
+function displayApartments() {
+    table.innerHTML = "";
+
+    if (apartments.length === 0) {
+        table.innerHTML = `<tr><td colspan="5">No apartment details saved</td></tr>`;
+        return;
+    }
+
+    apartments.forEach((apt, index) => {
+        table.innerHTML += `
+        <tr>
+        <td>${apt.name}</td>
+        <td>${apt.block}</td>
+        <td>${apt.floors}</td>
+        <td>${apt.flats}</td>
+        <td>
+            <button onclick="deleteApartment(${index})" style="background:red;color:white;border:none;padding:5px 10px;border-radius:5px;">
+            Delete
+            </button>
+        </td>
+        </tr>`;
+    });
+}
+
+// Save apartment
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const apartment = {
+        name: aptName.value,
+        block: block.value,
+        floors: floors.value,
+        flats: flats.value
+    };
+
+    apartments.push(apartment);
+    localStorage.setItem("apartments", JSON.stringify(apartments));
+
+    form.reset();
+    displayApartments();
+});
+
+// Delete function
+function deleteApartment(index){
+    if(confirm("Are you sure you want to delete this entry?")){
+        apartments.splice(index,1);
+        localStorage.setItem("apartments", JSON.stringify(apartments));
+        displayApartments();
+    }
+}
+
+// Initial display
+displayApartments();
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

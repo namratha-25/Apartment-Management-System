@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Payments</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+
+<body>
+
+<header>
+<h2>My Payments</h2>
+<button id="logoutBtn">Logout</button>
+</header>
+
+<div class="center-wrapper">
+<div class="dashboard">
+
+<!-- ===== BALANCE SECTION ===== -->
+<div class="detail-box" id="balanceBox">
+<strong>Payments Due</strong>
+</div>
+
+<!-- ===== PAYMENT HISTORY ===== -->
+<h3 style="margin:20px 0 10px;">Payment History</h3>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Amount</th>
+<th>Month</th>
+<th>Year</th>
+<th>Date Paid</th>
+</tr>
+</thead>
+<tbody id="payTable"></tbody>
+</table>
+</div>
+
+<div class="back">
+<a href="resident-dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

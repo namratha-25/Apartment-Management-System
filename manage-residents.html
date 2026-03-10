@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Residents</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+
+<body>
+
+<header>
+<h2>Manage Residents</h2>
+<button id="logoutBtn">Logout</button>
+</header>
+
+<div class="center-wrapper">
+<div class="dashboard">
+
+<div class="role">Resident Management</div>
+
+<form class="three-col" id="residentForm">
+<input type="text" id="rName" placeholder="Resident Name" required>
+<input type="number" id="flat" placeholder="Flat No" required>
+
+<select id="rType" required>
+<option value="">Type</option>
+<option>Owner</option>
+<option>Tenant</option>
+</select>
+
+<button class="save full" type="submit">Add Resident</button>
+</form>
+
+<!-- Residents Table -->
+<table id="residentTable">
+<thead>
+<tr>
+<th>Name</th>
+<th>Flat No</th>
+<th>Type</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+<div class="back">
+<a href="dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script>
+const form = document.getElementById("residentForm");
+const tableBody = document.querySelector("#residentTable tbody");
+
+// Load existing residents
+document.addEventListener("DOMContentLoaded", loadResidents);
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("rName").value;
+    const flat = document.getElementById("flat").value;
+    const type = document.getElementById("rType").value;
+
+    const resident = { name, flat, type };
+
+    let residents = JSON.parse(localStorage.getItem("residents")) || [];
+    residents.push(resident);
+    localStorage.setItem("residents", JSON.stringify(residents));
+
+    form.reset();
+    loadResidents();
+});
+
+function loadResidents() {
+    tableBody.innerHTML = "";
+    let residents = JSON.parse(localStorage.getItem("residents")) || [];
+
+    residents.forEach((res, index) => {
+        let row = `
+            <tr>
+                <td>${res.name}</td>
+                <td>${res.flat}</td>
+                <td>${res.type}</td>
+                <td><button class="delete-btn" onclick="deleteResident(${index})">Delete</button></td>
+            </tr>
+        `;
+        tableBody.innerHTML += row;
+    });
+}
+
+function deleteResident(index) {
+    let residents = JSON.parse(localStorage.getItem("residents")) || [];
+    residents.splice(index, 1);
+    localStorage.setItem("residents", JSON.stringify(residents));
+    loadResidents();
+}
+</script>
+
+</body>
+</html>

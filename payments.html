@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payments</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+
+<body>
+
+<header>
+<h2>Payments & Expenses</h2>
+<button id="logoutBtn">Logout</button>
+</header>
+
+<div class="center-wrapper">
+<div class="dashboard">
+
+<h3>Add Payment</h3>
+
+<form class="three-col" id="paymentForm">
+<input type="number" id="flat" placeholder="Flat No" required>
+<input type="number" id="amount" placeholder="Amount" required>
+
+<select id="month" required>
+<option value="">Month</option>
+<option>January</option><option>February</option>
+<option>March</option><option>April</option>
+<option>May</option><option>June</option>
+<option>July</option><option>August</option>
+<option>September</option><option>October</option>
+<option>November</option><option>December</option>
+</select>
+
+<select id="year" required>
+<option value="">Year</option>
+<option>2024</option>
+<option>2025</option>
+<option>2026</option>
+</select>
+
+<button class="save full">Save Payment</button>
+</form>
+
+<hr style="margin:20px 0;">
+
+<h3>Add Expense</h3>
+
+<form class="three-col" id="expenseForm">
+<input type="text" id="bill" placeholder="Bill Name" required>
+<input type="number" id="expenseAmount" placeholder="Amount" required>
+<select id="expenseMonth" required>
+<option value="">Month</option>
+<option>January</option><option>February</option>
+<option>March</option><option>April</option>
+<option>May</option><option>June</option>
+<option>July</option><option>August</option>
+<option>September</option><option>October</option>
+<option>November</option><option>December</option>
+</select>
+
+<select id="expenseYear" required>
+<option value="">Year</option>
+<option>2024</option>
+<option>2025</option>
+<option>2026</option>
+</select>
+
+<button class="save full">Save Expense</button>
+</form>
+<div class="back">
+<a href="dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script>
+document.getElementById("paymentForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let payments = JSON.parse(localStorage.getItem("payments")) || [];
+
+payments.push({
+flat: flat.value,
+amount: amount.value,
+month: month.value,
+year: year.value
+});
+
+localStorage.setItem("payments", JSON.stringify(payments));
+alert("Payment saved!");
+location.reload();
+});
+
+document.getElementById("expenseForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+expenses.push({
+bill: bill.value,
+amount: expenseAmount.value,
+month: expenseMonth.value,
+year: expenseYear.value
+});
+
+localStorage.setItem("expenses", JSON.stringify(expenses));
+alert("Expense saved!");
+location.reload();
+});
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>

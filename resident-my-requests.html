@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Requests</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+
+<body>
+
+<header>
+<h2>My Maintenance Requests</h2>
+<button id="logoutBtn">Logout</button>
+</header>
+
+<div class="center-wrapper">
+<div class="dashboard">
+
+<table>
+<thead>
+<tr>
+<th>Flat</th>
+<th>Issue</th>
+<th>Description</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="reqTable"></tbody>
+</table>
+
+<div class="back">
+<a href="resident-dashboard.html">← Back to Dashboard</a>
+</div>
+
+</div>
+</div>
+
+<script>
+let requests = JSON.parse(localStorage.getItem("requests")) || [];
+let table = document.getElementById("reqTable");
+
+if(requests.length===0){
+table.innerHTML = `<tr><td colspan="4">No requests found</td></tr>`;
+}else{
+requests.forEach(r=>{
+table.innerHTML+=`
+<tr>
+<td>${r.flat}</td>
+<td>${r.issue}</td>
+<td>${r.desc}</td>
+<td>${r.status}</td>
+</tr>`;
+});
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
